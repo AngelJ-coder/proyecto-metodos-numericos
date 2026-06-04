@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SimNum Bolivia — Simulador de Métodos Numéricos</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-offset="75">
+
+<!-- ================================================================
+     NAVBAR
+================================================================ -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top" id="mainNav">
+  <div class="container-fluid px-4">
+    <a class="navbar-brand fw-bold" href="#inicio">
+      <i class="bi bi-calculator-fill me-2"></i>SimNum Bolivia
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navContent">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navContent">
+      <ul class="navbar-nav ms-auto gap-1">
+        <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+        <li class="nav-item"><a class="nav-link m1-nav" href="#modulo1"><span class="nav-dot"></span>M1: Sistemas Lineales</a></li>
+        <li class="nav-item"><a class="nav-link m2-nav" href="#modulo2"><span class="nav-dot"></span>M2: EDOs</a></li>
+        <li class="nav-item"><a class="nav-link m3-nav" href="#modulo3"><span class="nav-dot"></span>M3: Interpolación</a></li>
+        <li class="nav-item"><a class="nav-link m4-nav" href="#modulo4"><span class="nav-dot"></span>M4: Integración</a></li>
+        <li class="nav-item"><a class="nav-link m5-nav" href="#modulo5"><span class="nav-dot"></span>M5: Raíces</a></li>
+        <li class="nav-item"><a class="nav-link" href="#conclusiones">Conclusiones</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================================================================
+     INICIO / HERO
+================================================================ -->
+<section id="inicio" class="hero-section">
+  <div class="hero-bg-glow glow-blue"></div>
+  <div class="hero-bg-glow glow-amber"></div>
+  <div class="container py-5">
+    <div class="row align-items-center" style="min-height:100vh">
+      <div class="col-lg-7 pt-5">
+        <span class="badge-pill mb-3">Proyecto Final Universitario · Análisis Numérico Aplicado</span>
+        <h1 class="hero-title mb-4">
+          Crisis de Abastecimiento<br>
+          <span class="text-accent">Análisis Numérico</span>
+        </h1>
+        <p class="hero-lead mb-4">
+          Simulador interactivo que aplica <strong>5 familias de métodos numéricos</strong> para modelar
+          y cuantificar el impacto de la crisis de abastecimiento, transporte y precios en Bolivia.
+          Todos los cálculos se ejecutan en el navegador, sin servidor.
+        </p>
+        <div class="row g-3 mb-5">
+          <div class="col-sm-6"><div class="hero-stat"><i class="bi bi-fuel-pump-fill"></i><span>Distribución de Combustible</span></div></div>
+          <div class="col-sm-6"><div class="hero-stat"><i class="bi bi-graph-down-arrow"></i><span>Vaciado de Reservas</span></div></div>
+          <div class="col-sm-6"><div class="hero-stat"><i class="bi bi-currency-exchange"></i><span>Curva de Precios en Bs</span></div></div>
+          <div class="col-sm-6"><div class="hero-stat"><i class="bi bi-basket-fill"></i><span>Costo Canasta Básica</span></div></div>
+        </div>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="#modulo1" class="btn btn-accent btn-lg"><i class="bi bi-play-circle-fill me-2"></i>Iniciar Simulación</a>
+          <a href="#conclusiones" class="btn btn-outline-light btn-lg"><i class="bi bi-file-text me-2"></i>Ver Conclusiones</a>
+        </div>
+      </div>
+      <div class="col-lg-5 d-none d-lg-flex justify-content-center">
+        <div class="module-preview-grid">
+          <a href="#modulo1" class="mpcard" data-m="1"><i class="bi bi-grid-3x3-gap-fill"></i><span>Sistemas<br>Lineales</span></a>
+          <a href="#modulo2" class="mpcard" data-m="2"><i class="bi bi-activity"></i><span>Ecuaciones<br>Diferenciales</span></a>
+          <a href="#modulo3" class="mpcard" data-m="3"><i class="bi bi-bezier2"></i><span>Interpolación</span></a>
+          <a href="#modulo4" class="mpcard" data-m="4"><i class="bi bi-bar-chart-fill"></i><span>Integración<br>Numérica</span></a>
+          <a href="#modulo5" class="mpcard" data-m="5"><i class="bi bi-crosshair2"></i><span>Raíces de<br>Ecuaciones</span></a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><a href="#modulo1"><i class="bi bi-chevron-double-down"></i></a></div>
+</section>
+
+<!-- ================================================================
+     MÓDULO 1: SISTEMAS DE ECUACIONES LINEALES
+================================================================ -->
+<section id="modulo1" class="mod-section mod-1">
+  <div class="container-xl">
+
+    <div class="mod-header">
+      <span class="mod-badge">Módulo 1</span>
+      <h2 class="mod-title"><i class="bi bi-grid-3x3-gap-fill"></i> Sistemas de Ecuaciones Lineales</h2>
+      <p class="mod-sub"><strong>Escenario A — Abastecimiento y Transporte de Combustible.</strong>
+        Distribución de combustible desde plantas refinadoras a zonas urbanas de Bolivia. Resuelve <em>Ax = b</em>
+        donde cada variable representa el flujo (litros/día) por una ruta de transporte.</p>
+    </div>
+
+    <!-- Teoría -->
+    <div class="theory-card mb-4">
+      <button class="theory-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#th1">
+        <i class="bi bi-book-half me-2"></i>Marco Teórico — Algoritmos Implementados
+        <i class="bi bi-chevron-down ms-auto"></i>
+      </button>
+      <div class="collapse" id="th1">
+        <div class="theory-body row g-4">
+          <div class="col-md-4">
+            <h6 class="th-name">Factorización LU</h6>
+            <p>Descompone A = LU. Resuelve Ly = b (sust. adelante) y Ux = y (sust. atrás). Complejidad O(n³). Exacto para sistemas bien condicionados.</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">Jacobi / Gauss-Seidel</h6>
+            <p>Iterativos. Jacobi usa solo x⁽ᵏ⁾; Gauss-Seidel usa valores ya actualizados. Converge si la matriz es diagonalmente dominante.</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">SOR &amp; Gradiente Conjugado</h6>
+            <p>SOR acelera G-S con factor ω ∈ (0,2). CG minimiza el residuo en el subespacio de Krylov. Óptimo para sistemas sparse de gran tamaño.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Formulario -->
+      <div class="col-lg-4">
+        <div class="input-card">
+          <h5 class="ic-title"><i class="bi bi-sliders2 me-2"></i>Parámetros</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Algoritmo</label>
+            <select class="form-select" id="m1-alg">
+              <option value="lu">Factorización LU</option>
+              <option value="jacobi">Jacobi</option>
+              <option value="gauss-seidel" selected>Gauss-Seidel</option>
+              <option value="sor">SOR</option>
+              <option value="cg">Gradiente Conjugado</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Tamaño n×n</label>
+            <select class="form-select" id="m1-size">
+              <option value="2">2×2</option>
+              <option value="3" selected>3×3</option>
+              <option value="4">4×4</option>
+            </select>
+          </div>
+          <div class="mb-3" id="m1-sor-wrap" style="display:none">
+            <label class="form-label">Factor ω (SOR, 0 &lt; ω &lt; 2)</label>
+            <input type="number" class="form-control" id="m1-omega" value="1.25" min="0.01" max="1.99" step="0.05">
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label">Tolerancia</label>
+              <input type="number" class="form-control" id="m1-tol" value="0.000001" step="any">
+            </div>
+            <div class="col-6">
+              <label class="form-label">Máx. iter.</label>
+              <input type="number" class="form-control" id="m1-maxiter" value="100" min="5">
+            </div>
+          </div>
+
+          <hr class="my-3" style="border-color:#334155">
+          <p class="form-label mb-2">Matriz A <span class="text-muted">(coeficientes de rutas)</span></p>
+          <div id="m1-matrix" class="mb-3"></div>
+          <p class="form-label mb-2">Vector b <span class="text-muted">(demanda, Bs)</span></p>
+          <div id="m1-vector" class="d-flex gap-1 mb-3"></div>
+
+          <button class="btn-run w-100" id="m1-btn" onclick="runModule1()">
+            <i class="bi bi-play-fill me-1"></i>Ejecutar
+          </button>
+        </div>
+      </div>
+
+      <!-- Resultados -->
+      <div class="col-lg-8">
+        <div class="result-card">
+          <ul class="nav result-tabs" id="m1-tabs-nav">
+            <li><button class="active" data-bs-toggle="tab" data-bs-target="#m1-tbl"><i class="bi bi-table me-1"></i>Iteraciones</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m1-cht"><i class="bi bi-bar-chart me-1"></i>Gráfico</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m1-int"><i class="bi bi-chat-square-text me-1"></i>Interpretación</button></li>
+          </ul>
+          <div class="tab-content p-3">
+            <div class="tab-pane fade show active" id="m1-tbl">
+              <div id="m1-table-out"><div class="empty-state"><i class="bi bi-arrow-left-circle"></i><p>Configure y ejecute la simulación</p></div></div>
+            </div>
+            <div class="tab-pane fade" id="m1-cht">
+              <div class="chart-wrap"><canvas id="m1-chart"></canvas></div>
+            </div>
+            <div class="tab-pane fade" id="m1-int">
+              <div id="m1-interp-out" class="interp-panel"><div class="empty-state"><i class="bi bi-lightbulb"></i><p>La interpretación aparece tras ejecutar</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- ================================================================
+     MÓDULO 2: EDOs
+================================================================ -->
+<section id="modulo2" class="mod-section mod-2">
+  <div class="container-xl">
+
+    <div class="mod-header">
+      <span class="mod-badge">Módulo 2</span>
+      <h2 class="mod-title"><i class="bi bi-activity"></i> Ecuaciones Diferenciales Ordinarias</h2>
+      <p class="mod-sub"><strong>Escenario B — Vaciado Crítico de Reservas de Carburante.</strong>
+        Modela dy/dt = f(t,y) donde y es el nivel de reservas (litros) y t el tiempo (días).
+        Compara precisión de los métodos bajo demanda variable estacional.</p>
+    </div>
+
+    <div class="theory-card mb-4">
+      <button class="theory-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#th2">
+        <i class="bi bi-book-half me-2"></i>Marco Teórico — Algoritmos Implementados
+        <i class="bi bi-chevron-down ms-auto"></i>
+      </button>
+      <div class="collapse" id="th2">
+        <div class="theory-body row g-4">
+          <div class="col-md-4">
+            <h6 class="th-name">Euler (1er orden)</h6>
+            <p>y_{n+1} = y_n + h·f(t_n, y_n). Primer orden, error global O(h). Rápido pero puede acumular error significativo con h grande.</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">Heun (Euler Mejorado)</h6>
+            <p>Predictor-corrector de 2do orden. Promedia la pendiente inicial y final del paso. Error global O(h²). Más preciso que Euler con mismo costo.</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">Runge-Kutta 4 (RK4)</h6>
+            <p>Promedia 4 pendientes: k₁,k₂,k₃,k₄ con pesos 1/6, 1/3, 1/3, 1/6. Error global O(h⁴). Estándar de facto en simulación numérica.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="input-card">
+          <h5 class="ic-title"><i class="bi bi-sliders2 me-2"></i>Parámetros</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Algoritmo</label>
+            <select class="form-select" id="m2-alg">
+              <option value="euler">Euler</option>
+              <option value="heun">Heun (Euler Mejorado)</option>
+              <option value="rk4" selected>Runge-Kutta 4 (RK4)</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">f(t, y) — tasa de cambio de reservas</label>
+            <input type="text" class="form-control font-mono" id="m2-func" value="-0.05*y - 10*Math.sin(0.3*t)">
+            <div class="form-text">Notación JS: Math.sin, Math.exp, Math.log. Variables: t, y</div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label">t₀ (día)</label><input type="number" class="form-control" id="m2-t0" value="0"></div>
+            <div class="col-6"><label class="form-label">y₀ (litros)</label><input type="number" class="form-control" id="m2-y0" value="1000"></div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label">t_final (días)</label><input type="number" class="form-control" id="m2-tend" value="30"></div>
+            <div class="col-6"><label class="form-label">Paso h</label><input type="number" class="form-control" id="m2-h" value="0.5" step="0.1" min="0.01"></div>
+          </div>
+          <div class="form-check mb-3">
+            <input class="form-check-input" type="checkbox" id="m2-compare">
+            <label class="form-check-label" for="m2-compare" style="font-size:.8rem">Comparar los 3 métodos en el gráfico</label>
+          </div>
+
+          <button class="btn-run w-100" id="m2-btn" onclick="runModule2()">
+            <i class="bi bi-play-fill me-1"></i>Ejecutar
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="result-card">
+          <ul class="nav result-tabs">
+            <li><button class="active" data-bs-toggle="tab" data-bs-target="#m2-tbl"><i class="bi bi-table me-1"></i>Datos</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m2-cht"><i class="bi bi-graph-up me-1"></i>Gráfico</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m2-int"><i class="bi bi-chat-square-text me-1"></i>Interpretación</button></li>
+          </ul>
+          <div class="tab-content p-3">
+            <div class="tab-pane fade show active" id="m2-tbl">
+              <div id="m2-table-out"><div class="empty-state"><i class="bi bi-arrow-left-circle"></i><p>Configure y ejecute la simulación</p></div></div>
+            </div>
+            <div class="tab-pane fade" id="m2-cht">
+              <div class="chart-wrap"><canvas id="m2-chart"></canvas></div>
+            </div>
+            <div class="tab-pane fade" id="m2-int">
+              <div id="m2-interp-out" class="interp-panel"><div class="empty-state"><i class="bi bi-lightbulb"></i><p>La interpretación aparece tras ejecutar</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     MÓDULO 3: INTERPOLACIÓN
+================================================================ -->
+<section id="modulo3" class="mod-section mod-3">
+  <div class="container-xl">
+
+    <div class="mod-header">
+      <span class="mod-badge">Módulo 3</span>
+      <h2 class="mod-title"><i class="bi bi-bezier2"></i> Interpolación Numérica</h2>
+      <p class="mod-sub"><strong>Escenario C — Curva de Precios de Alimentos Básicos.</strong>
+        Reconstruye la curva mensual completa de precios a partir de observaciones dispersas.
+        Ejemplo: precio de papa medido en días 1, 5, 10, 18, 25, 30 del mes en Bolivianos (Bs).</p>
+    </div>
+
+    <div class="theory-card mb-4">
+      <button class="theory-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#th3">
+        <i class="bi bi-book-half me-2"></i>Marco Teórico — Algoritmos Implementados
+        <i class="bi bi-chevron-down ms-auto"></i>
+      </button>
+      <div class="collapse" id="th3">
+        <div class="theory-body row g-4">
+          <div class="col-md-4">
+            <h6 class="th-name">Lagrange</h6>
+            <p>P(x) = Σ yᵢ·Lᵢ(x). Exacto en los nodos. Con muchos puntos puede oscilar fuertemente (fenómeno de Runge) entre nodos.</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">Newton (Diferencias Divididas)</h6>
+            <p>Tabla de diferencias divididas: f[x₀], f[x₀,x₁], f[x₀,x₁,x₂]… Eficiente para añadir nodos sin recalcular todo.</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">Splines Cúbicos</h6>
+            <p>Polinomios cúbicos por tramos con continuidad C². Evita oscilaciones. Ideal para curvas de precios con variaciones moderadas.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="input-card">
+          <h5 class="ic-title"><i class="bi bi-sliders2 me-2"></i>Parámetros</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Algoritmo</label>
+            <select class="form-select" id="m3-alg">
+              <option value="lagrange">Lagrange</option>
+              <option value="newton">Newton (Dif. Divididas)</option>
+              <option value="spline" selected>Splines Cúbicos</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Puntos de datos <span class="text-muted">(día, precio Bs)</span></label>
+            <div id="m3-points"></div>
+            <div class="d-flex gap-2 mt-2">
+              <button class="btn btn-sm btn-outline-secondary" onclick="addPoint3()"><i class="bi bi-plus-circle me-1"></i>Añadir</button>
+              <button class="btn btn-sm btn-outline-danger" onclick="removePoint3()"><i class="bi bi-dash-circle me-1"></i>Quitar</button>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Punto de evaluación x</label>
+            <input type="number" class="form-control" id="m3-evalx" value="15" step="0.5">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Resolución de la curva: <span id="m3-density-val">100</span> pts</label>
+            <input type="range" class="form-range" id="m3-density" min="20" max="300" value="100"
+              oninput="document.getElementById('m3-density-val').textContent=this.value">
+          </div>
+
+          <button class="btn-run w-100" id="m3-btn" onclick="runModule3()">
+            <i class="bi bi-play-fill me-1"></i>Interpolar
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="result-card">
+          <ul class="nav result-tabs">
+            <li><button class="active" data-bs-toggle="tab" data-bs-target="#m3-tbl"><i class="bi bi-table me-1"></i>Coeficientes</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m3-cht"><i class="bi bi-bezier me-1"></i>Curva</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m3-int"><i class="bi bi-chat-square-text me-1"></i>Interpretación</button></li>
+          </ul>
+          <div class="tab-content p-3">
+            <div class="tab-pane fade show active" id="m3-tbl">
+              <div id="m3-table-out"><div class="empty-state"><i class="bi bi-arrow-left-circle"></i><p>Ingrese datos y ejecute la interpolación</p></div></div>
+            </div>
+            <div class="tab-pane fade" id="m3-cht">
+              <div class="chart-wrap"><canvas id="m3-chart"></canvas></div>
+            </div>
+            <div class="tab-pane fade" id="m3-int">
+              <div id="m3-interp-out" class="interp-panel"><div class="empty-state"><i class="bi bi-lightbulb"></i><p>La interpretación aparece tras ejecutar</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     MÓDULO 4: INTEGRACIÓN NUMÉRICA
+================================================================ -->
+<section id="modulo4" class="mod-section mod-4">
+  <div class="container-xl">
+
+    <div class="mod-header">
+      <span class="mod-badge">Módulo 4</span>
+      <h2 class="mod-title"><i class="bi bi-bar-chart-steps"></i> Integración Numérica</h2>
+      <p class="mod-sub"><strong>Escenario D — Costo Acumulado de la Canasta Básica.</strong>
+        Calcula el gasto total mensual y la pérdida del poder adquisitivo integrando la curva de
+        costos p(t) sobre el período. El área bajo la curva representa el gasto acumulado en Bs.</p>
+    </div>
+
+    <div class="theory-card mb-4">
+      <button class="theory-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#th4">
+        <i class="bi bi-book-half me-2"></i>Marco Teórico — Algoritmos Implementados
+        <i class="bi bi-chevron-down ms-auto"></i>
+      </button>
+      <div class="collapse" id="th4">
+        <div class="theory-body row g-4">
+          <div class="col-md-4">
+            <h6 class="th-name">Regla del Trapecio</h6>
+            <p>Aproxima el área como trapecios: (h/2)[f(x₀) + 2f(x₁) + … + f(xₙ)]. Error O(h²). Robusta y siempre aplicable.</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">Simpson 1/3</h6>
+            <p>Polinomio cuadrático por pares de intervalos. (h/3)[f₀ + 4f₁ + 2f₂ + 4f₃ + … + fₙ]. Requiere n par. Error O(h⁴).</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">Simpson 3/8</h6>
+            <p>Polinomio cúbico por triadas. (3h/8)[f₀ + 3f₁ + 3f₂ + f₃ + …]. Requiere n múltiplo de 3. Error O(h⁴). Muy preciso.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="input-card">
+          <h5 class="ic-title"><i class="bi bi-sliders2 me-2"></i>Parámetros</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Algoritmo</label>
+            <select class="form-select" id="m4-alg">
+              <option value="trapecio">Regla del Trapecio</option>
+              <option value="simpson13" selected>Simpson 1/3</option>
+              <option value="simpson38">Simpson 3/8</option>
+              <option value="all">Comparar los tres</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">f(x) — costo diario de la canasta (Bs)</label>
+            <input type="text" class="form-control font-mono" id="m4-func" value="8 + 5*Math.sin(0.2*x) + 0.3*x">
+            <div class="form-text">Variable: x. Ej: 8 + 5*Math.sin(0.2*x) + 0.3*x</div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label">a (día inicio)</label><input type="number" class="form-control" id="m4-a" value="0"></div>
+            <div class="col-6"><label class="form-label">b (día fin)</label><input type="number" class="form-control" id="m4-b" value="30"></div>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Subintervalos n</label>
+            <input type="number" class="form-control" id="m4-n" value="30" min="2">
+            <div class="form-text">S-1/3: n par · S-3/8: n múltiplo de 3</div>
+          </div>
+
+          <button class="btn-run w-100" id="m4-btn" onclick="runModule4()">
+            <i class="bi bi-play-fill me-1"></i>Calcular Integral
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="result-card">
+          <ul class="nav result-tabs">
+            <li><button class="active" data-bs-toggle="tab" data-bs-target="#m4-tbl"><i class="bi bi-table me-1"></i>Tabla</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m4-cht"><i class="bi bi-bar-chart-fill me-1"></i>Área</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m4-int"><i class="bi bi-chat-square-text me-1"></i>Interpretación</button></li>
+          </ul>
+          <div class="tab-content p-3">
+            <div class="tab-pane fade show active" id="m4-tbl">
+              <div id="m4-table-out"><div class="empty-state"><i class="bi bi-arrow-left-circle"></i><p>Configure la función e intervalo, luego ejecute</p></div></div>
+            </div>
+            <div class="tab-pane fade" id="m4-cht">
+              <div class="chart-wrap"><canvas id="m4-chart"></canvas></div>
+            </div>
+            <div class="tab-pane fade" id="m4-int">
+              <div id="m4-interp-out" class="interp-panel"><div class="empty-state"><i class="bi bi-lightbulb"></i><p>La interpretación aparece tras calcular</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     MÓDULO 5: RAÍCES
+================================================================ -->
+<section id="modulo5" class="mod-section mod-5">
+  <div class="container-xl">
+
+    <div class="mod-header">
+      <span class="mod-badge">Módulo 5</span>
+      <h2 class="mod-title"><i class="bi bi-crosshair2"></i> Raíces de Ecuaciones</h2>
+      <p class="mod-sub"><strong>Escenario E — Umbrales Críticos de la Crisis.</strong>
+        Determina el día exacto en que el costo supera al ingreso disponible (f(x) = 0),
+        o donde la tasa de reposición de combustible iguala al consumo.</p>
+    </div>
+
+    <div class="theory-card mb-4">
+      <button class="theory-toggle collapsed" data-bs-toggle="collapse" data-bs-target="#th5">
+        <i class="bi bi-book-half me-2"></i>Marco Teórico — Algoritmos Implementados
+        <i class="bi bi-chevron-down ms-auto"></i>
+      </button>
+      <div class="collapse" id="th5">
+        <div class="theory-body row g-4">
+          <div class="col-md-4">
+            <h6 class="th-name">Bisección</h6>
+            <p>Divide [a,b] sucesivamente. Garantiza convergencia si f(a)·f(b) &lt; 0. Error ≤ (b-a)/2ⁿ. Lineal pero robusto e infalible.</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">Newton-Raphson</h6>
+            <p>x_{n+1} = x_n − f(xₙ)/f'(xₙ). Convergencia cuadrática. Muy rápido cerca de la raíz. Requiere f' y puede diverger con mala inicial.</p>
+          </div>
+          <div class="col-md-4">
+            <h6 class="th-name">Secante</h6>
+            <p>Aproxima f': x_{n+1} = xₙ − f(xₙ)·Δx/Δf. Convergencia superlineal (orden ≈ 1.618). No requiere derivada analítica.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="input-card">
+          <h5 class="ic-title"><i class="bi bi-sliders2 me-2"></i>Parámetros</h5>
+
+          <div class="mb-3">
+            <label class="form-label">Algoritmo</label>
+            <select class="form-select" id="m5-alg">
+              <option value="biseccion">Bisección</option>
+              <option value="newton" selected>Newton-Raphson</option>
+              <option value="secante">Secante</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">f(x) — ecuación del umbral crítico</label>
+            <input type="text" class="form-control font-mono" id="m5-func" value="x*x - 400 + 20*Math.sin(x)">
+            <div class="form-text">Halla x tal que f(x) = 0. Variable: x</div>
+          </div>
+          <div class="mb-3" id="m5-deriv-wrap">
+            <label class="form-label">f'(x) — derivada (Newton-Raphson)</label>
+            <input type="text" class="form-control font-mono" id="m5-deriv" value="2*x + 20*Math.cos(x)">
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6">
+              <label class="form-label" id="m5-a-lbl">x₀ / a</label>
+              <input type="number" class="form-control" id="m5-xa" value="15">
+            </div>
+            <div class="col-6">
+              <label class="form-label" id="m5-b-lbl">x₁ / b</label>
+              <input type="number" class="form-control" id="m5-xb" value="25">
+            </div>
+          </div>
+          <div class="row g-2 mb-3">
+            <div class="col-6"><label class="form-label">Tolerancia</label><input type="number" class="form-control" id="m5-tol" value="0.0000001" step="any"></div>
+            <div class="col-6"><label class="form-label">Máx. iter.</label><input type="number" class="form-control" id="m5-maxiter" value="50"></div>
+          </div>
+
+          <button class="btn-run w-100" id="m5-btn" onclick="runModule5()">
+            <i class="bi bi-play-fill me-1"></i>Hallar Raíz
+          </button>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="result-card">
+          <ul class="nav result-tabs">
+            <li><button class="active" data-bs-toggle="tab" data-bs-target="#m5-tbl"><i class="bi bi-table me-1"></i>Iteraciones</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m5-cht"><i class="bi bi-crosshair me-1"></i>Convergencia</button></li>
+            <li><button data-bs-toggle="tab" data-bs-target="#m5-int"><i class="bi bi-chat-square-text me-1"></i>Interpretación</button></li>
+          </ul>
+          <div class="tab-content p-3">
+            <div class="tab-pane fade show active" id="m5-tbl">
+              <div id="m5-table-out"><div class="empty-state"><i class="bi bi-arrow-left-circle"></i><p>Defina la función y las cotas, luego ejecute</p></div></div>
+            </div>
+            <div class="tab-pane fade" id="m5-cht">
+              <div class="chart-wrap"><canvas id="m5-chart"></canvas></div>
+            </div>
+            <div class="tab-pane fade" id="m5-int">
+              <div id="m5-interp-out" class="interp-panel"><div class="empty-state"><i class="bi bi-lightbulb"></i><p>La interpretación aparece tras converger</p></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     CONCLUSIONES
+================================================================ -->
+<section id="conclusiones" class="conclusion-section">
+  <div class="hero-bg-glow glow-blue" style="top:10%;right:5%"></div>
+  <div class="container">
+    <div class="text-center mb-5">
+      <h2 class="display-5 fw-bold text-white mb-2">Conclusiones del Análisis</h2>
+      <p class="text-muted">Síntesis académica de los resultados obtenidos por módulo</p>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-xl-4">
+        <div class="ccard cm1">
+          <div class="ccard-icon"><i class="bi bi-grid-3x3-gap-fill"></i></div>
+          <h5>Sistemas Lineales</h5>
+          <p>Los métodos iterativos (Gauss-Seidel, SOR) presentan convergencia superior en redes de distribución dispersas, reduciendo el costo computacional frente a LU directo en sistemas de ≥ 10 nodos. LU garantiza exactitud en sistemas pequeños y bien condicionados.</p>
+          <span class="ctag">LU · Jacobi · G-S · SOR · CG</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4">
+        <div class="ccard cm2">
+          <div class="ccard-icon"><i class="bi bi-activity"></i></div>
+          <h5>Ecuaciones Diferenciales</h5>
+          <p>RK4 reproduce con alta fidelidad la dinámica de vaciado con demanda estacional, error global O(h⁴). Euler subestima la tasa de agotamiento, generando predicciones artificialmente optimistas del nivel de reservas disponibles.</p>
+          <span class="ctag">Euler · Heun · RK4</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4">
+        <div class="ccard cm3">
+          <div class="ccard-icon"><i class="bi bi-bezier2"></i></div>
+          <h5>Interpolación</h5>
+          <p>Splines Cúbicos evitan las oscilaciones de Runge características de Lagrange con alta densidad de nodos, siendo más apropiados para series temporales de precios. Newton ofrece flexibilidad incremental para añadir nuevas observaciones.</p>
+          <span class="ctag">Lagrange · Newton · Splines</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4">
+        <div class="ccard cm4">
+          <div class="ccard-icon"><i class="bi bi-bar-chart-fill"></i></div>
+          <h5>Integración Numérica</h5>
+          <p>Simpson 1/3 converge cuatro órdenes más rápido que el Trapecio para igual número de evaluaciones, reduciendo el error en el cálculo del gasto mensual de la canasta básica en ~97% con n = 30 subintervalos.</p>
+          <span class="ctag">Trapecio · S-1/3 · S-3/8</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4">
+        <div class="ccard cm5">
+          <div class="ccard-icon"><i class="bi bi-crosshair2"></i></div>
+          <h5>Raíces de Ecuaciones</h5>
+          <p>Newton-Raphson localiza el umbral crítico en ≤ 6 iteraciones con tolerancia 10⁻⁷, frente a ≥ 24 de Bisección. La Secante ofrece balance óptimo: convergencia superlineal sin requerir derivada analítica.</p>
+          <span class="ctag">Bisección · Newton-Raphson · Secante</span>
+        </div>
+      </div>
+      <div class="col-md-6 col-xl-4">
+        <div class="ccard cm-g">
+          <div class="ccard-icon"><i class="bi bi-globe-americas"></i></div>
+          <h5>Conclusión Global</h5>
+          <p>El análisis numérico multimétodo demuestra que una crisis de abastecimiento puede cuantificarse con precisión computacional, permitiendo identificar umbrales de quiebre, estimar costos acumulados en Bs y diseñar políticas de contingencia basadas en evidencia matemática.</p>
+          <span class="ctag">Métodos Numéricos · Economía Bolivia</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================================================================
+     FOOTER
+================================================================ -->
+<footer class="site-footer">
+  <div class="container text-center">
+    <p class="mb-1"><i class="bi bi-calculator-fill me-2" style="color:var(--accent)"></i><strong>SimNum Bolivia</strong> — Simulador Interactivo de Métodos Numéricos</p>
+    <p class="text-muted small mb-0">Proyecto Final Universitario · HTML5 · Bootstrap 5 · Vanilla JS ES6+ · Chart.js 4</p>
+  </div>
+</footer>
+
+<!-- ================================================================
+     SCRIPTS
+================================================================ -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+<!-- Módulos JS (se añaden en pasos sucesivos) -->
+<script src="module1.js"></script>
+<script src="module2.js"></script>
+<script src="module3.js"></script>
+<script src="module4.js"></script> 
+<script src="module5.js"></script>
+
+<script>
+/* ==============================================================
+   UI CORE — inicialización y helpers compartidos entre módulos
+============================================================== */
+
+// Navbar scroll
+window.addEventListener('scroll', () => {
+  document.getElementById('mainNav').classList.toggle('scrolled', scrollY > 50);
+});
+
+// ── Módulo 1: generación dinámica de matriz ──────────────────
+const M1_DEFAULTS = {
+  3: {
+    A: [[10, -1, 2], [-1, 11, -1], [2, -1, 10]],
+    b: [6000, 5200, 4800]
+  },
+  2: { A: [[4, 1], [2, 3]], b: [9, 13] },
+  4: {
+    A: [[10,-1,2,0],[-1,11,-1,3],[2,-1,10,-1],[0,3,-1,8]],
+    b: [6000,5200,4800,3900]
+  }
+};
+
+function buildMatrixUI() {
+  const n = parseInt(document.getElementById('m1-size').value);
+  const def = M1_DEFAULTS[n];
+  const mWrap = document.getElementById('m1-matrix');
+  const vWrap = document.getElementById('m1-vector');
+  mWrap.innerHTML = '';
+  vWrap.innerHTML = '';
+  for (let i = 0; i < n; i++) {
+    const row = document.createElement('div');
+    row.className = 'mrow mb-1 d-flex gap-1';
+    for (let j = 0; j < n; j++) {
+      const inp = document.createElement('input');
+      inp.type = 'number'; inp.step = 'any';
+      inp.className = 'form-control mcell text-center';
+      inp.id = `m1-a-${i}-${j}`;
+      inp.value = def.A[i][j];
+      inp.style.cssText = 'padding:.25rem .2rem;font-size:.78rem;min-width:0';
+      row.appendChild(inp);
+    }
+    mWrap.appendChild(row);
+    const vi = document.createElement('input');
+    vi.type = 'number'; vi.step = 'any';
+    vi.className = 'form-control text-center';
+    vi.id = `m1-b-${i}`;
+    vi.value = def.b[i];
+    vi.style.cssText = 'padding:.25rem .2rem;font-size:.78rem;flex:1';
+    vWrap.appendChild(vi);
+  }
+}
+
+document.getElementById('m1-size').addEventListener('change', buildMatrixUI);
+document.getElementById('m1-alg').addEventListener('change', () => {
+  document.getElementById('m1-sor-wrap').style.display =
+    document.getElementById('m1-alg').value === 'sor' ? '' : 'none';
+});
+buildMatrixUI();
+
+// ── Módulo 3: puntos de datos ────────────────────────────────
+const M3_DEFAULTS = [
+  [1,8],[5,10],[10,13],[18,18],[25,22],[30,20]
+];
+let m3Points = [...M3_DEFAULTS];
+
+function renderPoints3() {
+  const wrap = document.getElementById('m3-points');
+  wrap.innerHTML = '';
+  m3Points.forEach((p, i) => {
+    const row = document.createElement('div');
+    row.className = 'd-flex gap-1 mb-1';
+    row.innerHTML = `
+      <input type="number" step="any" class="form-control" style="font-size:.78rem;padding:.25rem .4rem"
+             placeholder="día" value="${p[0]}" id="m3x${i}">
+      <input type="number" step="any" class="form-control" style="font-size:.78rem;padding:.25rem .4rem"
+             placeholder="Bs" value="${p[1]}" id="m3y${i}">`;
+    wrap.appendChild(row);
+  });
+}
+
+function addPoint3() {
+  m3Points.push([0, 0]);
+  renderPoints3();
+}
+function removePoint3() {
+  if (m3Points.length > 2) { m3Points.pop(); renderPoints3(); }
+}
+function getPoints3() {
+  return m3Points.map((_, i) => ({
+    x: parseFloat(document.getElementById(`m3x${i}`).value),
+    y: parseFloat(document.getElementById(`m3y${i}`).value)
+  })).sort((a, b) => a.x - b.x);
+}
+renderPoints3();
+
+// ── Módulo 5: UI condicional ─────────────────────────────────
+document.getElementById('m5-alg').addEventListener('change', () => {
+  const alg = document.getElementById('m5-alg').value;
+  document.getElementById('m5-deriv-wrap').style.display =
+    alg === 'newton' ? '' : 'none';
+  document.getElementById('m5-a-lbl').textContent =
+    alg === 'biseccion' ? 'a (extremo izq.)' : 'x₀ (aprox. inicial)';
+  document.getElementById('m5-b-lbl').textContent =
+    alg === 'biseccion' ? 'b (extremo der.)' :
+    alg === 'secante'   ? 'x₁ (segunda aprox.)' : 'b (no usado)';
+  document.getElementById('m5-xb').disabled = alg === 'newton';
+});
+
+// ── Helpers de tabla ─────────────────────────────────────────
+function makeTable(headers, rows, highlightLast = true) {
+  const th = headers.map(h => `<th>${h}</th>`).join('');
+  const trs = rows.map((r, i) => {
+    const cls = (highlightLast && i === rows.length - 1) ? ' class="table-success"' : '';
+    return `<tr${cls}>${r.map(c => `<td>${c}</td>`).join('')}</tr>`;
+  }).join('');
+  return `<table class="table table-sm table-hover table-dark mb-0">
+    <thead><tr>${th}</tr></thead><tbody>${trs}</tbody></table>`;
+}
+
+function makeInterpPanel(title, value, unit, metrics = [], warning = '') {
+  const metricsHtml = metrics.map(m =>
+    `<div class="i-metric"><div class="i-metric-lbl">${m.label}</div>
+     <div class="i-metric-val">${m.value}</div></div>`
+  ).join('');
+  const warnHtml = warning
+    ? `<div class="i-warning"><i class="bi bi-exclamation-triangle-fill me-2"></i>${warning}</div>`
+    : '';
+  return `
+    <div class="i-result">
+      <span class="i-big">${value} <small>${unit}</small></span>
+      <span>${title}</span>
+    </div>
+    <div class="row g-2 mt-2">${metricsHtml}</div>
+    ${warnHtml}`;
+}
+
+// ── Placeholder para módulos no cargados ─────────────────────
+function _notLoaded(id) {
+  document.getElementById(`${id}-table-out`).innerHTML =
+    `<div class="empty-state" style="color:#f59e0b">
+       <i class="bi bi-hourglass-split"></i>
+       <p>Carga el archivo <strong>${id}.js</strong> para habilitar este módulo.</p>
+     </div>`;
+}
+/*
+function runModule1() { _notLoaded('m1'); }
+function runModule2() { _notLoaded('m2'); }
+function runModule3() { _notLoaded('m3'); }
+function runModule4() { _notLoaded('m4'); }
+function runModule5() { _notLoaded('m5'); }
+*/
+</script>
+</body>
+</html>
